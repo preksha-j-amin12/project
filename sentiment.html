@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watson Sentiment Analyzer with Assistant</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+      min-height: 100vh;
+      margin: 0;
+    }
+    /* ===== NAVIGATION BUTTONS ===== */
+    .buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      max-width: 700px;
+    }
+    .buttons button {
+      background: #a20d1f;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .buttons button a {
+      color: white;
+      text-decoration: none;
+    }
+    .buttons button:hover {
+      background: #7a0c18;
+    }
+
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 15px;
+    }
+    textarea {
+      width: 100%;
+      max-width: 700px;
+      height: 150px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      resize: vertical;
+      margin-bottom: 15px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    button.analyze-btn {
+      background: #38bdf8;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #0f172a;
+      font-weight: bold;
+      margin-bottom: 20px;
+      transition: background-color 0.3s ease;
+    }
+    button.analyze-btn:hover {
+      background: #0ea5e9;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1e293b;
+      border-radius: 8px;
+      max-width: 700px;
+      width: 100%;
+      font-size: 18px;
+      text-align: center;
+      min-height: 70px;
+      box-sizing: border-box;
+    }
+    .positive {
+      color: #22c55e;
+    }
+    .negative {
+      color: #ef4444;
+    }
+    .neutral {
+      color: #facc15;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Buttons -->
+  <div class="buttons">
+    <button><a href="index.html">Home</a></button>
+    <button><a href="about.html">About</a></button>
+    <button><a href="login.html">Login</a></button>
+    <button><a href="sentiment.html">Sentiment</a></button>
+    <button><a href="text_to_speech.html">Text-to-Speech</a></button>
+  </div>
+
+  <h1>Watson Sentiment Analyzer</h1>
+
+  <textarea id="textInput" placeholder="Type text here..."></textarea><br />
+  <button class="analyze-btn" onclick="analyzeSentiment()">Analyze Sentiment</button>
+
+  <div class="result" id="result">Result will appear here...</div>
+
+  <script>
+    async function analyzeSentiment() {
+      const text = document.getElementById("textInput").value.trim();
+      if (!text) {
+        alert("Please enter text!");
+        return;
+      }
+
+      const apiKey = "FxE_9-wWPd-AnGusZn4s1QjGOj_tW7OwxzymVLW0YRQp"; // Replace with your API key
+      const url = "https://api.au-syd.natural-language-understanding.watson.cloud.ibm.com/instances/5bfca36b-6dd9-4540-9520-bea626069e95/v1/analyze?version=2021-08-01";
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Basic " + btoa("apikey:" + apiKey)
+          },
+          body: JSON.stringify({
+            text: text,
+            features: { sentiment: {} }
+          })
+        });
+
+        if (!response.ok) throw new Error("API error: " + response.status);
+
+        const data = await response.json();
+        const sentiment = data.sentiment.document.label;
+        const score = data.sentiment.document.score.toFixed(3);
+
+        const sentimentClass =
+          sentiment === "positive"
+            ? "positive"
+            : sentiment === "negative"
+            ? "negative"
+            : "neutral";
+
+        document.getElementById("result").innerHTML = `
+          <div class="${sentimentClass}">
+            <strong>Sentiment:</strong> ${sentiment.toUpperCase()}<br />
+            <strong>Score:</strong> ${score}
+          </div>
+        `;
+      } catch (error) {
+        document.getElementById("result").textContent = "Error: " + error.message;
+      }
+    }
+  </script>
+
+  <!-- Watson Assistant -->
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "2e833f0a-c800-4600-bd8c-4a0eb2d13457", // Replace with your integration ID
+      region: "au-syd", // e.g., us-south, eu-gb
+      serviceInstanceID: "fc7224ec-82d3-4ccb-baa1-969954eeae5", // Replace with your service instance ID
+      onLoad: async (instance) => {
+        await instance.render();
+      }
+    };
+    setTimeout(function () {
+      const t = document.createElement("script");
+      t.src =
+        "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+        (window.watsonAssistantChatOptions.clientVersion || "latest") +
+        "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    }, 0);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - College Bot</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #6dd5ed, #2193b0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.7);
+      width: 100%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-buttons button {
+      background-color: #f0f0f0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .nav-buttons button a {
+      text-decoration: none;
+      color: black;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #e0e0e0;
+      transform: scale(1.05);
+    }
+
+    .login-container {
+      background-color: #ffffff;
+      padding: 40px 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+      margin: 60px auto;
+    }
+
+    .login-container h2 {
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 12px 14px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: border-color 0.3s ease;
+    }
+
+    .login-container input:focus {
+      border-color: #2196F3;
+      outline: none;
+    }
+
+    .login-container button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #2196F3;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease;
+    }
+
+    .login-container button[type="submit"]:hover {
+      background-color: #1976d2;
+    }
+
+    .login-container a {
+      display: block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #2196F3;
+      font-weight: 500;
+    }
+
+    @media (max-width: 400px) {
+      .login-container {
+        width: 90%;
+      }
+
+      .nav-buttons button {
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <div class="nav-buttons">
+    <button><a href="index.html">Home</a></button>
+    <button><a href="about.html">About</a></button>
+    <button><a href="login.html">Login</a></button>
+    <button><a href="sentiment.html">Sentiment</a></button>
+    <button><a href="text_to_speech.html">Text-to-Speech</a></button>
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+  <!-- Login Redirect Script -->
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Login successful!");
+      window.location.href = "index.html";
+    });
+  </script>
+
+  <!-- Watson Assistant -->
+  <script>
+    window.watsonAssistantChatOptions = {
+      integrationID: "2e833f0a-c800-4600-bd8c-4a0eb2d13457",
+      region: "au-syd",
+      serviceInstanceID: "fc7224ec-82d3-4ccb-baa1-969954eeae5",
+      onLoad: async (instance) => { await instance.render(); }
+    };
+    setTimeout(function () {
+      const t = document.createElement('script');
+      t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+        (window.watsonAssistantChatOptions.clientVersion || 'latest') +
+        "/WatsonAssistantChatEntry.js";
+      document.head.appendChild(t);
+    }, 0);
+  </script>
+
+</body>
+
+</html>

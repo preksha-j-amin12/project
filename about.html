@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Assistant</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2{
+            color: #003366;
+        }
+        p{
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .buttons{
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap; /* wrap on smaller screens */
+        }
+        .buttons button{
+            background: #a20d1f;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .buttons button a{
+            color: white;
+            text-decoration: none;
+        }
+        .buttons button:hover{
+            background: #7a0c18;
+        }
+        img{
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <h1>Welcome to College Bot</h1>
+    <p>
+        Our College Bot is a smart and friendly chatbot designed to help students
+        with information about courses, admissions, campus facilities, and more. 
+        You can ask about <strong>B.Tech, M.Tech</strong>, hostel details, events, or any
+        college-related queries, and get instant answers.
+    </p>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <button><a href="index.html">Home</a></button>
+        <button><a href="about.html">About</a></button>
+        <button><a href="login.html">Login</a></button>
+        <button><a href="sentiment.html">Sentiment</a></button>
+        <button><a href="text_to_speech.html">Text-to-Speech</a></button>
+    </div>
+
+    <h2>Campus Photo</h2>
+    <img src="https://static.collegedekho.com/media/uploads/2016/06/21/hnsoo.jpg" 
+    alt="College Campus" width="100%" />
+
+    <!-- Watson Assistant -->
+    <script>
+        window.watsonAssistantChatOptions = {
+            integrationID: "2e833f0a-c800-4600-bd8c-4a0eb2d13457",
+            region: "au-syd",
+            serviceInstanceID: "fc7224ec-82d3-4ccb-baa1-969954eeae5",
+            onLoad: async (instance) => { await instance.render(); }
+        };
+        setTimeout(function() {
+            const t = document.createElement('script');
+            t.src = "https://web-chat.global.assistant.watson.appdomain.cloud/versions/" +
+                    (window.watsonAssistantChatOptions.clientVersion || 'latest') +
+                    "/WatsonAssistantChatEntry.js";
+            document.head.appendChild(t);
+        }, 0);
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Srinivas University – Institute of Engineering & Technology Bot</title>
+<style>
+/* ===== BASIC RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+/* ===== TOP BAR ===== */
+.top-bar{
+    background:#a20d1f;
+    color:#fff;
+    text-align:center;
+    font-weight:bold;
+    padding:8px 0;
+}
+
+/* ===== HEADER ===== */
+header{
+    background:#fff;
+    text-align:center;
+    padding:20px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+header h1{
+    color:#003366;
+    font-size:24px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh; /* full screen height */
+    background: url("https://tse3.mm.bing.net/th/id/OIP.i3rhXVtQUqg_fzAPzlrp_gHaE8?rs=1&pid=ImgDetMain&o=7&rm=3") center/cover no-repeat;
+    display:flex;
+    justify-content:center; /* horizontal center */
+    align-items:flex-start; /* top alignment */
+    padding-top:40px; /* distance from top */
+}
+
+/* ===== LOGO ON TOP LEFT ===== */
+.hero-logo{
+    position:absolute;
+    top:20px;
+    left:20px;
+    width:80px;
+    height:80px;
+    background-image: url('https://www.edarabia.com/wp-content/uploads/2018/09/srinivas-university-mangalore-india.jpg');
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+/* ===== TEXT AND BUTTONS BOX ===== */
+.hero-content{
+    color:#fff;
+    background: rgba(0,0,0,0.7); /* semi-transparent black background */
+    padding:15px 25px;
+    border-radius:8px;
+    max-width:700px;
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+    text-align:center;
+    opacity:0; /* fade-in */
+    animation:fadeIn 2s forwards;
+}
+
+/* ===== HEADING ===== */
+.hero-content h2{
+    font-size:28px; /* slightly bigger */
+    margin:0;
+}
+
+/* ===== DESCRIPTION ===== */
+.hero-content .description{
+    font-size:16px;
+    margin:0;
+}
+
+/* ===== BUTTONS INLINE ===== */
+.hero-content .buttons{
+    display:flex; /* horizontal line */
+    gap:10px;
+    justify-content:center; /* center buttons */
+}
+
+.hero-content .buttons button{
+    background:#a20d1f;
+    color:#fff;
+    border:none;
+    padding:8px 15px;
+    border-radius:5px;
+    font-size:14px;
+    cursor:pointer;
+}
+.hero-content .buttons button a{
+    color:white;
+    text-decoration:none;
+}
+.hero-content .buttons button:hover{
+    background:#7a0c18;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    ADMISSIONS OPEN 2025 – SRINIVAS UNIVERSITY – INSTITUTE OF ENGINEERING & TECHNOLOGY
+</div>
+
+<!-- HEADER -->
+<header>
+    <h1>Welcome to Srinivas University – Institute of Engineering & Technology Bot</h1>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero">
+    <!-- Logo top left -->
+    <div class="hero-logo"></div>
+
+    <!-- Content top-middle -->
+    <div class="hero-content">
+        <h2>Meet Your Virtual Assistant</h2>
+        <div class="description">Your friendly guide for admissions, courses, and campus life.</div>
+        <div class="buttons">
+            <button><a href="about.html">About</a></button>
+            <button><a href="login.html">Login</a></button>
+            <button><a href="sentiment.html">Sentiment</a></button>
+            <button><a href="text_to_speech.html">Text-to-Speech</a></button>
+        </div>
+    </div>
+</div>
+
+<!-- WATSON ASSISTANT SCRIPT -->
+<script>
+window.watsonAssistantChatOptions = {
+    integrationID: "2e833f0a-c800-4600-bd8c-4a0eb2d13457",
+    region: "au-syd",
+    serviceInstanceID: "fc7224ec-82d3-4ccb-baa1-969954eeae5",
+    onLoad: async (instance) => { await instance.render(); }
+};
+setTimeout(function(){
+    const t=document.createElement('script');
+    t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/"+(window.watsonAssistantChatOptions.clientVersion||'latest')+"/WatsonAssistantChatEntry.js";
+    document.head.appendChild(t);
+},0);
+</script>
+
+</body>
+</html>
